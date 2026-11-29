@@ -39,9 +39,18 @@ const currencies: CurrencySymbol[] = ['$', '€', '₽', '₺'];
 export const Deposit = ({ depositList = [], transactionType = [], holders = [] }: DepositProps) => {
   const dispatch: any = useDispatch();
   console.log(transactionType);
+  const getTimestamp = (date?: string | null): number => {
+    if (!date) return 0; // если даты нет, отправляем запись в начало/конец списка
+    return new Date(date.replace(' ', 'T')).getTime();
+  };
 
+  // От новых к старым:
+  const sortedDeposits = [...depositList].sort(
+    (a, b) => getTimestamp(a.date) - getTimestamp(b.date)
+  );
   const [addNew, setAddNew] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
+  const [clickedIdString, setClickedIdString] = useState<number | null | undefined>(null);
 
   // Добавление
   const [newDate, setNewDate] = useState('');
@@ -70,6 +79,26 @@ export const Deposit = ({ depositList = [], transactionType = [], holders = [] }
 
   const handleAdd = () => {
     setAddNew(true);
+  };
+
+  const handleClickSting = (depositString: deposit) => {
+    if (depositString.id) {
+      let strigId: number = depositString.id;
+      if (strigId != clickedIdString) {
+        setClickedIdString(strigId);
+      } else {
+        setClickedIdString(null);
+      }
+    }
+  };
+
+  const getClassNemeString = (depositString: deposit) => {
+    if (depositString.id) {
+      let strigId: number = depositString.id;
+      if (strigId === clickedIdString) {
+        return 'addStockTableString stringMarked';
+      } else return 'addStockTableString';
+    } else return 'addStockTableString';
   };
 
   const handleStartEdit = (item: deposit) => {
@@ -214,13 +243,15 @@ export const Deposit = ({ depositList = [], transactionType = [], holders = [] }
         <div className="depositTableHeaderDiv">Держатель</div>
       </div>
 
-      {depositList.map(item => {
+      {sortedDeposits.map(item => {
         const isEditing = editingId === item.id;
 
         return (
           <div
             key={`depositKey${item.id}`}
-            className="addStockTableString"
+            //className="addStockTableString"
+            className={getClassNemeString(item)}
+            onClick={() => handleClickSting(item)}
             onDoubleClick={() => handleStartEdit(item)}
           >
             {isEditing ? (

@@ -19,6 +19,7 @@ import {
   transactionType,
 } from './stockType.tsx';
 import './stocks.sass';
+import { LessDepth } from 'three';
 
 export const Stocks = () => {
   const stockList: stock[] = useSelector((state: any) => state.stockReducer.stocks);
@@ -126,6 +127,16 @@ export const Stocks = () => {
       </header>
       <div className="stocksBody">
         <DepositCurrencies depositList={depositList} holders={holders} />
+        <div>
+          {depositList
+            ? depositList.reduce((sum: number, deposit: deposit) => {
+                if (deposit.txTypeId == 2) {
+                  return (sum = sum + Number(deposit.sumDeposit));
+                }
+                return sum;
+              }, 0)
+            : ''}
+        </div>
       </div>
 
       {showWindowAddStock && (
