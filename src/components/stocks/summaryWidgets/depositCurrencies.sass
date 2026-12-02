@@ -1,10 +1,10 @@
-.depositCurrnciesContent
-  width: calc( 50% - 20px )
+.depositCurrnciesContent,.brokerCurrenciesContent
+  width: calc( 50% - 21px )
   margin: 10px
   border-left: 1px solid #000
   border-top: 1px solid #000
-.depositCurrnciesHeader
-  height: 18px
+.depositCurrnciesHeader,.brokerCurrnciesHeader
+  height: 38px
   display: flex
   justify-content: space-around
   padding-left: 70px
@@ -14,6 +14,23 @@
   display: flex
   justify-content: center
   border-left: 1px solid #000
+  flex-wrap: wrap
+.topSubHeaderDiv
+  border-bottom: 1px solid #000
+  width: 100%
+  text-align: center
+.subHeaderWrap
+  display: flex
+  width: 100% 
+  justify-content: space-around
+.divSubHeader
+  display: flex
+  justify-content: center
+  font-size: 12px
+  border-right: 1px solid black
+  width: 100%
+.divSubHeader:nth-child(3n)
+  border-left: none
 .currencySymbolString
   display: flex
 .currencySymbolString:nth-child(2)
