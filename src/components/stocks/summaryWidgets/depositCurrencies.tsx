@@ -44,7 +44,7 @@ export const DepositCurrencies = ({ depositList = [], holders = [] }: DepositCur
                         Number(deposit.sumInterest);
                     } else sumOfDepositCurrency = sumOfDepositCurrency - Number(deposit.sumDeposit);
                   });
-                  return Math.round(sumOfDepositCurrency * 100) / 100;
+                  return (Math.round(sumOfDepositCurrency * 100) / 100).toFixed(2);
                 };
                 return (
                   <div

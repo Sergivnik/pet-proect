@@ -35,6 +35,33 @@ export const BrokerCurrencies = ({
         return (
           <div key={`currencySymbol${currencySymbol}`} className="currencySymbolString">
             <div className="currencySymbolWrap">{currencySymbol}</div>
+            <div className="currencyHolderSum">
+              {holders.map((holder: holder) => {
+                const sumOfTotalHolder = depositList
+                  .filter(
+                    (deposit: deposit) =>
+                      deposit.currencySymbol === currencySymbol && deposit.holderId === holder.id
+                  )
+                  .reduce((acc: number, deposit: deposit) => acc + Number(deposit.sumDeposit), 0);
+                const sumOfTotalHolderStocks = stockTransactions
+                  .filter(
+                    (stockTransaction: stockTransaction) => stockTransaction.holderId === holder.id
+                  )
+                  .reduce(
+                    (acc: number, stockTransaction: stockTransaction) =>
+                      acc + Number(currencySymbol == '$' ? stockTransaction.total_amount : 0),
+                    0
+                  );
+                const sumOfTotalHolderRemaining = sumOfTotalHolder - sumOfTotalHolderStocks;
+                return (
+                  <div key={`holder${holder.id}`} className="holderSumWrap">
+                    <div className="holderSumWrapInner">{sumOfTotalHolder.toFixed(2)}</div>
+                    <div className="holderSumWrapInner">{sumOfTotalHolderStocks.toFixed(2)}</div>
+                    <div className="holderSumWrapInner">{sumOfTotalHolderRemaining.toFixed(2)}</div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         );
       })}
