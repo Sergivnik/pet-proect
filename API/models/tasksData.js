@@ -38,7 +38,8 @@ let TasksDada = {
         newData.editTable != 'stock_transactions' &&
         newData.editTable != 'stock_dividends' &&
         newData.editTable != 'deposit' &&
-        newData.editTable != 'stocks'
+        newData.editTable != 'stocks' &&
+        newData.editTable != 'currencyexchange'
       ) {
         newData.newData.ownerId = ownerId;
       }

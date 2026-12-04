@@ -13,6 +13,7 @@ export const stockReducer = (store = stockStore, action) => {
         deposit: action.data.deposit || [],
         holders: action.data.holders || [],
         transactionType: action.data.transactiontype,
+        currencyexchange: action.data.currencyexchange || [],
         status: null,
       };
     case 'GET_STOCK_TRANSACTIONS_REQUEST':
@@ -58,6 +59,14 @@ export const stockReducer = (store = stockStore, action) => {
         const newDeposit = { ...action.data, id: action.dataServer.insertId };
         return { ...store, deposit: [...store.deposit, newDeposit], status: null };
       }
+      if (action.editTable === 'currencyexchange') {
+        const newExchange = { ...action.data, id: action.dataServer.insertId };
+        return {
+          ...store,
+          currencyexchange: [...store.currencyexchange, newExchange],
+          status: null,
+        };
+      }
     }
     case EDIT_DATA_SUCCESS: {
       console.log('EDIT_DATA_SUCCESS', action.newData);
@@ -88,6 +97,12 @@ export const stockReducer = (store = stockStore, action) => {
         let indexDeposit = arrDeposit.findIndex(deposit => deposit.id == action.newData.id);
         arrDeposit[indexDeposit] = action.newData;
         return { ...store, deposit: arrDeposit };
+      }
+      if (action.editTable === 'currencyexchange') {
+        let arrExchange = [...store.currencyexchange];
+        let indexExchange = arrExchange.findIndex(item => item.id == action.newData.id);
+        arrExchange[indexExchange] = action.newData;
+        return { ...store, currencyexchange: arrExchange };
       }
     }
     default:

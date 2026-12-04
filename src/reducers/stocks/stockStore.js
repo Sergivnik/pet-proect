@@ -6,4 +6,5 @@ export const stockStore = {
   status: null,
   holders: [],
   transactionType: [],
+  currencyexchange: [],
 };

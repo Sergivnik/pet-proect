@@ -19,6 +19,8 @@ let TaskStock = {
         stackData.holders = data;
         [data] = await db.query('SELECT * FROM transactiontype');
         stackData.transactiontype = data;
+        [data] = await db.query('SELECT * FROM currencyexchange');
+        stackData.currencyexchange = data;
         callBack(stackData);
       } else {
         callBack({

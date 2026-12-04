@@ -7,6 +7,7 @@ import { AddStock } from './addStock.tsx';
 import { BuyStock } from './buyStock.tsx';
 import { DividendsStock } from './dividendsStock.tsx';
 import { Deposit } from './deposit.tsx';
+import { CurrencyExchange } from './currencyExchange.tsx';
 import { Window } from '../userWindow/window.tsx';
 import { DepositCurrencies } from './summaryWidgets/depositCurrencies.tsx';
 import { BrokerCurrencies } from './summaryWidgets/brokerCurrencies.tsx';
@@ -18,6 +19,7 @@ import {
   deposit,
   holder,
   transactionType,
+  currencyExchange,
 } from './stockType.tsx';
 import './stocks.sass';
 
@@ -32,11 +34,15 @@ export const Stocks = () => {
   const transactionType: transactionType[] = useSelector(
     (state: any) => state.stockReducer.transactionType
   );
+  const exchangeList: currencyExchange[] = useSelector(
+    (state: any) => state.stockReducer.currencyexchange
+  );
 
   const [showWindowAddStock, setShowWindowAddStock] = useState<boolean>(false);
   const [showWindowBuyStock, setShowWindowBuyStock] = useState<boolean>(false);
   const [showWindowDividends, setShowWindowDividends] = useState<boolean>(false);
   const [showWindowDeposit, setShowWindowDeposit] = useState<boolean>(false);
+  const [showWindowExchange, setShowWindowExchange] = useState<boolean>(false);
 
   const [widthScreen, setWidthScreen] = useState<number>(window.innerWidth);
   const [widthWindow, setWidthWindow] = useState<number>(800);
@@ -94,6 +100,15 @@ export const Stocks = () => {
     }
   };
 
+  const handleClickExchange = () => {
+    setShowWindowExchange(true);
+    if (widthScreen < 900) {
+      setWidthWindow(widthScreen - 100);
+    } else {
+      setWidthWindow(900);
+    }
+  };
+
   return (
     <div className="stocksContainer">
       <header className="stocksHeader">
@@ -119,6 +134,9 @@ export const Stocks = () => {
           </div>
           <div className="stocksMenuButton" onClick={handleClickDeposit}>
             Deposit
+          </div>
+          <div className="stocksMenuButton" onClick={handleClickExchange}>
+            Exchange
           </div>
         </div>
         <div className="stocksExit" onClick={handleClickExit}>
@@ -179,6 +197,22 @@ export const Stocks = () => {
           onClose={() => setShowWindowDeposit(false)}
         >
           <Deposit depositList={depositList} transactionType={transactionType} holders={holders} />
+        </Window>
+      )}
+
+      {showWindowExchange && (
+        <Window
+          title="Currency Exchange"
+          width={widthWindow}
+          startX={(widthScreen - widthWindow) / 2}
+          startY={200}
+          onClose={() => setShowWindowExchange(false)}
+        >
+          <CurrencyExchange
+            exchangeList={exchangeList}
+            transactionType={transactionType}
+            holders={holders}
+          />
         </Window>
       )}
     </div>

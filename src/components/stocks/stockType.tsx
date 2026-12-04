@@ -47,3 +47,14 @@ export interface transactionType {
   id: number | null | undefined;
   txType: string | null | undefined;
 }
+
+export interface currencyExchange {
+  id: number | null | undefined;
+  date: string | null | undefined;
+  txTypeId: number | null | undefined;
+  fromCurrency: CurrencySymbol;
+  fromAmount: number | string | null | undefined;
+  toCurrency: CurrencySymbol;
+  toAmount: number | string | null | undefined;
+  holderId: number | null | undefined;
+}
