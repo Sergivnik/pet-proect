@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import {
   deposit,
   holder,
   CurrencySymbol,
   stockTransaction,
   currencyExchange,
+  dividend,
 } from '../stockType.tsx';
 import './depositCurrencies.sass';
 
@@ -13,6 +14,7 @@ interface BrokerCurrenciesProps {
   stockTransactions: stockTransaction[];
   holders: holder[];
   currencyExchanges: currencyExchange[];
+  dividends: dividend[];
 }
 
 export const BrokerCurrencies = ({
@@ -20,6 +22,7 @@ export const BrokerCurrencies = ({
   stockTransactions = [],
   holders = [],
   currencyExchanges = [],
+  dividends = [],
 }: BrokerCurrenciesProps) => {
   const currencies: CurrencySymbol[] = ['$', '€', '₽', '₺'];
 
@@ -71,9 +74,20 @@ export const BrokerCurrencies = ({
                     if (exchange.toCurrency === currencySymbol) {
                       current += Number(exchange.toAmount);
                     }
-
                     return current;
                   }, 0);
+                const sumOfDividends = dividends
+                  .filter((dividend: dividend) => dividend.holderId === holder.id)
+                  .reduce(
+                    (acc: number, dividend: dividend) =>
+                      acc +
+                      Number(
+                        currencySymbol == '$'
+                          ? Number(dividend.sumDividend) - Number(dividend.sumTax)
+                          : 0
+                      ),
+                    0
+                  );
                 const sumOfTotalHolderStocks = stockTransactions
                   .filter(
                     (stockTransaction: stockTransaction) => stockTransaction.holderId === holder.id
@@ -87,7 +101,7 @@ export const BrokerCurrencies = ({
                 return (
                   <div key={`holder${holder.id}`} className="holderSumWrap">
                     <div className="holderSumWrapInner">
-                      {(sumOfTotalHolder + exchangeTotal).toFixed(2)}
+                      {(sumOfTotalHolder + exchangeTotal + sumOfDividends).toFixed(2)}
                     </div>
                     <div className="holderSumWrapInner">{sumOfTotalHolderStocks.toFixed(2)}</div>
                     <div className="holderSumWrapInner">{sumOfTotalHolderRemaining.toFixed(2)}</div>

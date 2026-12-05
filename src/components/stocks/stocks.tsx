@@ -154,6 +154,7 @@ export const Stocks = () => {
           stockTransactions={stockTransactions}
           holders={holders}
           currencyExchanges={exchangeList}
+          dividends={dividends}
         />
       </div>
 
