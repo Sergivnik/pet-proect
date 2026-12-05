@@ -144,11 +144,16 @@ export const Stocks = () => {
         </div>
       </header>
       <div className="stocksBody">
-        <DepositCurrencies depositList={depositList} holders={holders} />
+        <DepositCurrencies
+          depositList={depositList}
+          holders={holders}
+          currencyExchanges={exchangeList}
+        />
         <BrokerCurrencies
           depositList={depositList}
           stockTransactions={stockTransactions}
           holders={holders}
+          currencyExchanges={exchangeList}
         />
       </div>
 

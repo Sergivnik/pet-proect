@@ -1,23 +1,32 @@
 import React, { useEffect, useState } from 'react';
-import { deposit, holder, CurrencySymbol, stockTransaction } from '../stockType.tsx';
+import {
+  deposit,
+  holder,
+  CurrencySymbol,
+  stockTransaction,
+  currencyExchange,
+} from '../stockType.tsx';
 import './depositCurrencies.sass';
 
 interface BrokerCurrenciesProps {
   depositList: deposit[];
   stockTransactions: stockTransaction[];
   holders: holder[];
+  currencyExchanges: currencyExchange[];
 }
 
 export const BrokerCurrencies = ({
   depositList = [],
   stockTransactions = [],
   holders = [],
+  currencyExchanges = [],
 }: BrokerCurrenciesProps) => {
   const currencies: CurrencySymbol[] = ['$', '€', '₽', '₺'];
 
   return (
     <div className="brokerCurrenciesContent">
       <div className="brokerCurrnciesHeader">
+        <div className="nameOfHeader">Stock</div>
         {holders.map((holder: holder) => {
           return (
             <div key={`holder${holder.id}`} className="headerDiwHolderWrap">
@@ -40,9 +49,31 @@ export const BrokerCurrencies = ({
                 const sumOfTotalHolder = depositList
                   .filter(
                     (deposit: deposit) =>
-                      deposit.currencySymbol === currencySymbol && deposit.holderId === holder.id
+                      deposit.currencySymbol === currencySymbol &&
+                      deposit.holderId === holder.id &&
+                      deposit.txTypeId == 2
                   )
                   .reduce((acc: number, deposit: deposit) => acc + Number(deposit.sumDeposit), 0);
+                const exchangeTotal = currencyExchanges
+                  .filter(
+                    (exchange: currencyExchange) =>
+                      (exchange.fromCurrency === currencySymbol ||
+                        exchange.toCurrency === currencySymbol) &&
+                      exchange.holderId === holder.id &&
+                      exchange.txTypeId === 2
+                  )
+                  .reduce((acc: number, exchange: currencyExchange) => {
+                    let current = acc;
+
+                    if (exchange.fromCurrency === currencySymbol) {
+                      current -= Number(exchange.fromAmount);
+                    }
+                    if (exchange.toCurrency === currencySymbol) {
+                      current += Number(exchange.toAmount);
+                    }
+
+                    return current;
+                  }, 0);
                 const sumOfTotalHolderStocks = stockTransactions
                   .filter(
                     (stockTransaction: stockTransaction) => stockTransaction.holderId === holder.id
@@ -55,7 +86,9 @@ export const BrokerCurrencies = ({
                 const sumOfTotalHolderRemaining = sumOfTotalHolder - sumOfTotalHolderStocks;
                 return (
                   <div key={`holder${holder.id}`} className="holderSumWrap">
-                    <div className="holderSumWrapInner">{sumOfTotalHolder.toFixed(2)}</div>
+                    <div className="holderSumWrapInner">
+                      {(sumOfTotalHolder + exchangeTotal).toFixed(2)}
+                    </div>
                     <div className="holderSumWrapInner">{sumOfTotalHolderStocks.toFixed(2)}</div>
                     <div className="holderSumWrapInner">{sumOfTotalHolderRemaining.toFixed(2)}</div>
                   </div>
