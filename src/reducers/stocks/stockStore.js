@@ -7,4 +7,5 @@ export const stockStore = {
   holders: [],
   transactionType: [],
   currencyexchange: [],
+  stocksPrice: {},
 };

@@ -1,8 +1,30 @@
 import { stockStore } from './stockStore.js';
 import { ADD_DATA_SUCCESS, EDIT_DATA_SUCCESS } from '../../actions/editDataAction';
+import {
+  GET_CURRENT_STOCK_PRICE_REQUEST,
+  GET_CURRENT_STOCK_PRICE_SUCCESS,
+  GET_CURRENT_STOCK_PRICE_FAILURE,
+} from '../../actions/stockAction';
 
 export const stockReducer = (store = stockStore, action) => {
   switch (action.type) {
+    case GET_CURRENT_STOCK_PRICE_REQUEST:
+      return {
+        ...store,
+        status: 'LOADING',
+      };
+    case GET_CURRENT_STOCK_PRICE_SUCCESS:
+      console.log('GET_CURRENT_STOCK_PRICE_SUCCESS', action.data);
+      return {
+        ...store,
+        stocksPrice: action.data, // Сохраняем { updatedAt, quotes: { AAPL: { price, ... } } }
+        status: null,
+      };
+    case GET_CURRENT_STOCK_PRICE_FAILURE:
+      return {
+        ...store,
+        status: 'ERROR',
+      };
     case 'GET_STOCK_TRANSACTIONS_SUCCESS':
       console.log('GET_STOCK_TRANSACTIONS_SUCCESS', action.data);
       return {

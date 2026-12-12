@@ -15,3 +15,8 @@ module.exports.getStockTransactions = (req, res) => {
   console.log('getStockTransactions', req.sessionID, req.session.userId);
   tasks.getStockData(req.session.userId, data => callBack(data, res));
 };
+module.exports.getStockPrice = (req, res) => {
+  res.set('Access-Control-Allow-Credentials', 'true');
+  console.log('getStockPrice', req.sessionID, req.session.userId);
+  tasks.getStockPrice(req.session.userId, data => callBack(data, res));
+};

@@ -58,3 +58,15 @@ export interface currencyExchange {
   toAmount: number | string | null | undefined;
   holderId: number | null | undefined;
 }
+export interface StockQuoteItem {
+  price: number | null | undefined;
+  change: number | null | undefined;
+  changePercent: number | null | undefined;
+  currency: string | null | undefined;
+}
+
+export interface StocksPriceResponse {
+  updatedAt?: string | null;
+  quotes?: Record<string, StockQuoteItem | undefined>;
+  stale?: boolean;
+}

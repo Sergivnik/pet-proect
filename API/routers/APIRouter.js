@@ -37,6 +37,7 @@ router.get('/getDriverPayments', driverAPI.getDriverPayments);
 router.get('/sendReportEmail/:email', API.taskSendReportEmail);
 router.get('/ownerlogist', ownerLogistAPI.getOwnerLogist);
 router.get('/stock_transactions', stockAPI.getStockTransactions);
+router.get('/stockPrice', stockAPI.getStockPrice);
 router.post('/addNewOwnerLogist', ownerLogistAPI.addOwnerLogist);
 router.get('/*', (req, res) => {
   res.sendFile(path.resolve(__dirname, '../public/index.html'));

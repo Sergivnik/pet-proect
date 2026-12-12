@@ -11,7 +11,7 @@ import { CurrencyExchange } from './currencyExchange.tsx';
 import { Window } from '../userWindow/window.tsx';
 import { DepositCurrencies } from './summaryWidgets/depositCurrencies.tsx';
 import { BrokerCurrencies } from './summaryWidgets/brokerCurrencies.tsx';
-import { getStockTransactions } from '../../actions/stockAction.js';
+import { getStockTransactions, getCurrentStockPrice } from '../../actions/stockAction.js';
 import {
   stock,
   stockTransaction,
@@ -20,6 +20,7 @@ import {
   holder,
   transactionType,
   currencyExchange,
+  StocksPriceResponse,
 } from './stockType.tsx';
 import './stocks.sass';
 
@@ -36,6 +37,9 @@ export const Stocks = () => {
   );
   const exchangeList: currencyExchange[] = useSelector(
     (state: any) => state.stockReducer.currencyexchange
+  );
+  const stocksPrice: StocksPriceResponse = useSelector(
+    (state: any) => state.stockReducer.stocksPrice
   );
 
   const [showWindowAddStock, setShowWindowAddStock] = useState<boolean>(false);
@@ -63,7 +67,7 @@ export const Stocks = () => {
   }, [dispatch]);
 
   useEffect(() => {
-    console.log(stockList, stockTransactions);
+    dispatch(getCurrentStockPrice());
   }, [stockList]);
 
   const handleClickAddStock = () => {
@@ -166,7 +170,7 @@ export const Stocks = () => {
           startY={200}
           onClose={() => setShowWindowAddStock(false)}
         >
-          <AddStock stockList={stockList} />
+          <AddStock stockList={stockList} stocksPrice={stocksPrice} />
         </Window>
       )}
 

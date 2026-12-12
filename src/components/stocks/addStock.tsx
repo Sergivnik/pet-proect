@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { stock } from './stockType';
+import { stock, StocksPriceResponse } from './stockType';
 import { addData, editData } from '../../actions/editDataAction';
 import { useDispatch } from 'react-redux';
 import './stocks.sass';
 
 interface AddStockProps {
   stockList: stock[];
+  stocksPrice: StocksPriceResponse;
 }
 
-export const AddStock = ({ stockList = [] }: AddStockProps) => {
+export const AddStock = ({ stockList = [], stocksPrice = {} }: AddStockProps) => {
   const [newStak, setNewStock] = useState<stock | null>(null);
   const [addNewStock, setAddNewStock] = useState<boolean>(false);
   const [fullNameStock, setFullNameStock] = useState<string | null>(null);
@@ -107,6 +108,7 @@ export const AddStock = ({ stockList = [] }: AddStockProps) => {
       </div>
     );
   };
+  console.log(stocksPrice.quotes);
 
   return (
     <div className="addStockContainer">
@@ -117,6 +119,7 @@ export const AddStock = ({ stockList = [] }: AddStockProps) => {
       </div>
       {stockList.map((stock: stock) => {
         const isCurrentEditing = editingStockId === stock.id;
+        const currentPrice = stock.ticker ? stocksPrice?.quotes?.[stock.ticker]?.price : undefined;
 
         return (
           <div
@@ -143,7 +146,9 @@ export const AddStock = ({ stockList = [] }: AddStockProps) => {
             })}
 
             <div className="addStockTableDiv">
-              <span className="addStockTableSpan">Тут будет цена</span>
+              <span className="addStockTableSpan">
+                {currentPrice != null ? `$${currentPrice.toFixed(2)}` : '—'}
+              </span>
             </div>
           </div>
         );
