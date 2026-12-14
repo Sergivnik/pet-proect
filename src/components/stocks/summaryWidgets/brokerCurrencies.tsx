@@ -97,7 +97,8 @@ export const BrokerCurrencies = ({
                       acc + Number(currencySymbol == '$' ? stockTransaction.total_amount : 0),
                     0
                   );
-                const sumOfTotalHolderRemaining = sumOfTotalHolder - sumOfTotalHolderStocks;
+                const sumOfTotalHolderRemaining =
+                  sumOfTotalHolder + exchangeTotal + sumOfDividends - sumOfTotalHolderStocks;
                 return (
                   <div key={`holder${holder.id}`} className="holderSumWrap">
                     <div className="holderSumWrapInner">
