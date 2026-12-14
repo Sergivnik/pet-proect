@@ -9,6 +9,7 @@ router.use('/oders', APIRouter);
 router.use('/API', APIRouter);
 router.use('/API/reports', ReportRouter);
 router.use('/customer', APIRouter);
+router.use('/stocks', APIRouter);
 //router.use("/API_MONGODB", APIMongoDBRouter);
 
 module.exports = router;
