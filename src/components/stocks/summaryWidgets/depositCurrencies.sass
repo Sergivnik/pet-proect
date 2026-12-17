@@ -3,7 +3,12 @@
   margin: 10px
   border-left: 1px solid #000
   border-top: 1px solid #000
-.depositCurrnciesHeader,.brokerCurrnciesHeader
+.stockReportContent
+  width: calc( 100% - 21px )
+  margin: 10px
+  border-left: 1px solid #000
+  border-top: 1px solid #000
+.depositCurrnciesHeader,.brokerCurrnciesHeader,.stockReportHeader
   height: 38px
   display: flex
   justify-content: space-around
@@ -27,9 +32,9 @@
   text-align: center
 .subHeaderWrap
   display: flex
-  width: 100% 
+  width: 100%
   justify-content: space-around
-.divSubHeader
+.divSubHeader,.divSubHeader6
   display: flex
   justify-content: center
   font-size: 12px
@@ -37,20 +42,25 @@
   width: 100%
 .divSubHeader:nth-child(3n)
   border-right: none
-.currencySymbolString
+.divSubHeader6:nth-child(6n)
+  border-right: none
+.currencySymbolString,.stockReportRow
   display: flex
   background: #dddd4c
 .currencySymbolString:nth-child(2)
   border-top: 1px solid #000
-.currencySymbolWrap
+.currencySymbolWrap,.stockReportCell
   width: 70px
   display: flex
   justify-content: space-around
   border-right: 1px solid #000
   border-bottom: 1px solid #000
-.currencyHolderSum
+.currencyHolderSum,.stockReportStringWrap
   display: flex
   width: calc( 100% - 70px )
+  justify-content: space-around
+.stockReportHolderCell
+  display: flex
   justify-content: space-around
 .currencyHolderSumWrap
   width: 100%
@@ -73,3 +83,15 @@
   align-items: center
 .holderSumWrapInner:nth-child(3n)
   border-right: none
+.stockReportHolderWrap
+  display: flex
+  justify-content: space-around
+  border-right: 1px solid #000
+  border-bottom: 1px solid #000
+  width: 100%
+.divSubCell6 
+  display: flex
+  justify-content: center
+  font-size: 12px
+  border-right: 1px solid black
+  width: 100%

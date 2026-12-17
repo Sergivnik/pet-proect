@@ -11,6 +11,7 @@ import { CurrencyExchange } from './currencyExchange.tsx';
 import { Window } from '../userWindow/window.tsx';
 import { DepositCurrencies } from './summaryWidgets/depositCurrencies.tsx';
 import { BrokerCurrencies } from './summaryWidgets/brokerCurrencies.tsx';
+import { StockReport } from './summaryWidgets/stockReport.tsx';
 import { getStockTransactions, getCurrentStockPrice } from '../../actions/stockAction.js';
 import {
   stock,
@@ -158,6 +159,13 @@ export const Stocks = () => {
           stockTransactions={stockTransactions}
           holders={holders}
           currencyExchanges={exchangeList}
+          dividends={dividends}
+        />
+        <StockReport
+          stockList={stockList}
+          stockTransactions={stockTransactions}
+          holders={holders}
+          stocksPrice={stocksPrice}
           dividends={dividends}
         />
       </div>
