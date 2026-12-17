@@ -50,6 +50,28 @@ export const StockReport = ({
 }: StockReportProps) => {
   const currencies: CurrencySymbol[] = ['$', '€', '₽', '₺'];
 
+  const getHolderCurrentPortfolioValue = (
+    stockList: stock[],
+    transactions: stockTransaction[],
+    stocksPrice: StocksPriceResponse,
+    holderId: number
+  ): number => {
+    return stockList.reduce((totalValue, s) => {
+      const qty = transactions.reduce((acc, t) => {
+        if (Number(t.stockId) === Number(s.id) && Number(t.holderId) === holderId) {
+          const q = Number(t.quantity);
+          return t.action_type === 'SELL' ? acc - q : acc + q;
+        }
+        return acc;
+      }, 0);
+
+      if (qty <= 0 || !s.ticker) return totalValue;
+
+      const currentPrice = Number(stocksPrice?.quotes?.[s.ticker]?.price) || 0;
+      return totalValue + qty * currentPrice;
+    }, 0);
+  };
+
   return (
     <div className="stockReportContent">
       <div className="stockReportHeader">
@@ -76,17 +98,72 @@ export const StockReport = ({
             <div className="stockReportCell">{stock.ticker}</div>
             <div className="stockReportStringWrap">
               {holders.map((holder: holder) => {
-                const avgBuyPrice = getWeightedAvgBuyPrice(
+                const avgBuyPrice: number = getWeightedAvgBuyPrice(
                   stockTransactions,
                   Number(stock.id),
                   Number(holder.id)
                 );
+                const currentPrice = stock.ticker
+                  ? stocksPrice?.quotes?.[stock.ticker]?.price
+                  : undefined;
+                const numberOfStock = stockTransactions
+                  .filter(
+                    (stockTransaction: stockTransaction) =>
+                      stockTransaction.stockId === stock.id &&
+                      stockTransaction.holderId === holder.id
+                  )
+                  .reduce(
+                    (acc: number, stockTransaction: stockTransaction) =>
+                      acc + Number(stockTransaction.quantity),
+                    0
+                  );
+                if (numberOfStock <= 0) {
+                  return (
+                    <div key={`holder${holder.id}`} className="stockReportHolderWrap">
+                      <div className="divSubCell6">-</div>
+                      <div className="divSubCell6">-</div>
+                      <div className="divSubCell6">-</div>
+                      <div className="divSubCell6">-</div>
+                      <div className="divSubCell6">-</div>
+                      <div className="divSubCell6">-</div>
+                    </div>
+                  );
+                }
+                const dividend = dividends
+                  .filter(
+                    (dividend: dividend) =>
+                      dividend.stockId === stock.id && dividend.holderId === holder.id
+                  )
+                  .reduce(
+                    (acc: number, dividend: dividend) =>
+                      acc + Number(dividend.sumDividend) - Number(dividend.sumTax),
+                    0
+                  );
+                const totalSumStock = stockTransactions
+                  .filter(
+                    (stockTransaction: stockTransaction) => stockTransaction.holderId === holder.id
+                  )
+                  .reduce(
+                    (acc: number, stockTransaction: stockTransaction) =>
+                      acc + Number(stockTransaction.total_amount),
+                    0
+                  );
+
                 return (
                   <div key={`holder${holder.id}`} className="stockReportHolderWrap">
+                    <div className="divSubCell6">{avgBuyPrice.toFixed(2)}</div>
+                    <div className="divSubCell6">{Number(currentPrice).toFixed(2)}</div>
+                    <div className="divSubCell6">{numberOfStock}</div>
+                    <div className="divSubCell6">{dividend.toFixed(2)}</div>
                     <div className="divSubCell6">
-                      {avgBuyPrice > 0 ? avgBuyPrice.toFixed(2) : '-'}
+                      {(
+                        (Number(avgBuyPrice) - Number(currentPrice)) * numberOfStock +
+                        dividend
+                      ).toFixed(2)}
                     </div>
-                    {/* Остальные колонки: Цена, Кол-во, Див-ды, Рост, Доля */}
+                    <div className="divSubCell6">
+                      {`${(((avgBuyPrice * numberOfStock) / totalSumStock) * 100).toFixed(2)}%`}
+                    </div>
                   </div>
                 );
               })}
@@ -94,6 +171,71 @@ export const StockReport = ({
           </div>
         );
       })}
+      <div className="stockReportRow">
+        <div className="stockReportCell">Итого</div>
+        <div className="stockReportStringWrap">
+          {holders.map((holder: holder) => {
+            const totalBuyStock = stockTransactions
+              .filter((t: stockTransaction) => Number(t.holderId) === Number(holder.id))
+              .reduce((acc: number, t: stockTransaction) => {
+                const amount = Number(t.total_amount);
+                return t.action_type === 'SELL' ? acc - amount : acc + amount;
+              }, 0);
+
+            const totalCurrentValue = getHolderCurrentPortfolioValue(
+              stockList,
+              stockTransactions,
+              stocksPrice,
+              Number(holder.id)
+            );
+            const dividend = dividends
+              .filter((dividend: dividend) => dividend.holderId === holder.id)
+              .reduce(
+                (acc: number, dividend: dividend) =>
+                  acc + Number(dividend.sumDividend) - Number(dividend.sumTax),
+                0
+              );
+            const numberOfStockHolder = stockTransactions
+              .filter(
+                (stockTransaction: stockTransaction) => stockTransaction.holderId === holder.id
+              )
+              .reduce(
+                (acc: number, stockTransaction: stockTransaction) =>
+                  acc + Number(stockTransaction.quantity),
+                0
+              );
+            console.log(numberOfStockHolder);
+
+            if (numberOfStockHolder <= 0) {
+              return (
+                <div key={`holder${holder.id}`} className="stockReportHolderWrap">
+                  <div className="divSubCell6">-</div>
+                  <div className="divSubCell6">-</div>
+                  <div className="divSubCell6">-</div>
+                  <div className="divSubCell6">-</div>
+                  <div className="divSubCell6">-</div>
+                  <div className="divSubCell6">-</div>
+                </div>
+              );
+            }
+
+            return (
+              <div key={`holderFoot${holder.id}`} className="stockReportHolderWrap">
+                <div className="divSubCell6">{totalBuyStock.toFixed(2)}</div>
+                <div className="divSubCell6">{totalCurrentValue.toFixed(2)}</div>
+                <div className="divSubCell6">-</div>
+                <div className="divSubCell6">{dividend}</div>
+                <div className="divSubCell6">
+                  {(totalCurrentValue - totalBuyStock + dividend).toFixed(2)}
+                </div>
+                <div className="divSubCell6">
+                  {(((totalCurrentValue - totalBuyStock) / totalBuyStock) * 100).toFixed(2)}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 };
