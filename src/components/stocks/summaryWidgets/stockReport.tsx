@@ -157,7 +157,7 @@ export const StockReport = ({
                     <div className="divSubCell6">{dividend.toFixed(2)}</div>
                     <div className="divSubCell6">
                       {(
-                        (Number(avgBuyPrice) - Number(currentPrice)) * numberOfStock +
+                        (Number(currentPrice) - Number(avgBuyPrice)) * numberOfStock +
                         dividend
                       ).toFixed(2)}
                     </div>
@@ -171,7 +171,7 @@ export const StockReport = ({
           </div>
         );
       })}
-      <div className="stockReportRow">
+      <div className="stockReportRow footColor">
         <div className="stockReportCell">Итого</div>
         <div className="stockReportStringWrap">
           {holders.map((holder: holder) => {

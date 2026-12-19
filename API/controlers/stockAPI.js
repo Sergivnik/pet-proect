@@ -20,3 +20,8 @@ module.exports.getStockPrice = (req, res) => {
   console.log('getStockPrice', req.sessionID, req.session.userId);
   tasks.getStockPrice(req.session.userId, data => callBack(data, res));
 };
+module.exports.getCurrencyRate = (req, res) => {
+  res.set('Access-Control-Allow-Credentials', 'true');
+  console.log('getCurrencyRate', req.sessionID, req.session.userId, req.query.symbol);
+  tasks.getCurrencyRate(req.session.userId, req.query.symbol, data => callBack(data, res));
+};
